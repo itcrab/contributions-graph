@@ -65,23 +65,23 @@ def datetime_strings_obfuscate(datetime_objects_obfuscate):
 
 
 @pytest.fixture
-def repository_dicts(tmpdir):
+def export_repositories_data(tmpdir):
     return [
         dict(
-            repo_name='all_commits',
-            repo_path=tmpdir,
+            name='all_commits',
+            path=tmpdir,
             branch='branch-name-first',
             author='Developer Name <e-first@mail.com>',
         ),
         dict(
-            repo_name='all_commits',
-            repo_path=tmpdir,
+            name='all_commits',
+            path=tmpdir,
             branch='branch-name-second',
             author='Developer Name <e-second@mail.com>',
         ),
         dict(
-            repo_name='all_commits',
-            repo_path=tmpdir,
+            name='all_commits',
+            path=tmpdir,
             branch='branch-name-third',
             author='Developer Name <e-third@mail.com>',
         )
