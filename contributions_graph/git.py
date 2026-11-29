@@ -9,12 +9,17 @@ class GitConsole:
     def __init__(self, path: str) -> None:
         self.path = path
 
-    def exec(self, cmd: str, env_override: dict | None = None):
+    def exec(self, cmd: str, env_override: dict | None = None) -> None:
         run_kwargs = {'shell': True}
         if env_override:
             run_kwargs['env'] = os.environ | env_override
 
         subprocess.run(f'cd {self.path} && git {cmd}', **run_kwargs)
+
+    def exec_check_output(self, cmd: str) -> str:
+        run_kwargs = {'shell': True, 'universal_newlines': True}
+
+        return subprocess.check_output(f'cd {self.path} && git {cmd}', **run_kwargs)
 
 
 class Git:

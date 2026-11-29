@@ -1,5 +1,4 @@
 import os
-import subprocess
 from typing import Generator, Iterator
 
 from contributions_graph.git import GitConsole
@@ -12,9 +11,10 @@ class ExportRepository:
         self.branch = branch
         self.author = author
 
+        self.git_console = GitConsole(path=self.path)
+
     def get_commits(self) -> Generator[str]:
-        cmd = f'cd {self.path} && git --no-pager log --pretty="%cI" --author="{self.author}"'
-        all_commits = subprocess.check_output(cmd, shell=True, universal_newlines=True)
+        all_commits = self.git_console.exec_check_output(f'--no-pager log --pretty="%cI" --author="{self.author}"')
         for commit_dt in all_commits.splitlines():
             yield commit_dt
 
@@ -53,9 +53,7 @@ class ImportRepository:
         self.branch = branch
         self.author = author
 
-        self.git_console = GitConsole(
-            path=self.path,
-        )
+        self.git_console = GitConsole(path=self.path)
 
     def create(self) -> None:
         if not os.path.isdir(self.path):
@@ -80,9 +78,7 @@ class ImportRepository:
             self.git_console.exec(f'commit -m "Initial commit: add file {readme_file_name}"')
 
     def get_commits(self) -> set[str]:
-        cmd = f'cd {self.path} && git --no-pager log --pretty="%cI" --author="{self.author}"'
-        all_commits = subprocess.check_output(cmd, shell=True, universal_newlines=True)
-
+        all_commits = self.git_console.exec_check_output(f'--no-pager log --pretty="%cI" --author="{self.author}"')
         return set(all_commits.splitlines())
 
     def create_commit(self, commit_dt: str, repo_name: str) -> None:
